@@ -24,7 +24,7 @@
 <meta property="og:description" content="ELK，即由Elasticsearch、Logstash、Kibana这三个开源软件作为核心组件构建的分布式实时日志分析平台，用于实时分析系统日志、应用程序日志和安全日志，以便于掌握服务器负荷、性能及安全性，从而及时采取措施纠正错误。Elasticsearch，开源分布式搜索引擎，提供搜集、分析、存储数据三大功能，且所有节点数据都是均等的；Logstash，用于日志的收集与过滤，支持大量的数据获取">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-07T02:00:17.000Z">
-<meta property="article:modified_time" content="2026-12-02T02:01:47.524Z">
+<meta property="article:modified_time" content="2026-12-03T06:37:24.857Z">
 <meta property="article:author" content="扬帆">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="云计算">
@@ -241,7 +241,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.7k 字
+          3.3k 字
         
       </span>
     
@@ -252,7 +252,7 @@
         
         
         
-          31 分钟
+          28 分钟
         
       </span>
     
@@ -299,48 +299,7 @@
 <h1 id="工作流程"><a href="#工作流程" class="headerlink" title="工作流程"></a>工作流程</h1><h2 id="1-Logstash采集日志"><a href="#1-Logstash采集日志" class="headerlink" title="1.Logstash采集日志"></a>1.Logstash采集日志</h2><p>Logstash分布于各个应用服务器节点，用于收集日志及数据，经过过滤与处理后发送es到集群</p>
 <h2 id="2-Elasticsearch存储日志"><a href="#2-Elasticsearch存储日志" class="headerlink" title="2.Elasticsearch存储日志"></a>2.Elasticsearch存储日志</h2><p>Elasticsearch集群为日志数据创建索引，并将之以分片的形式进行分布式压缩存储</p>
 <h2 id="3-Kibana日志可视化"><a href="#3-Kibana日志可视化" class="headerlink" title="3.Kibana日志可视化"></a>3.Kibana日志可视化</h2><p>Kibana从ES集群中查询数据生成图表，提供直观的web呈现方式，实现数据的可视化</p>
-<hr>
-<h1 id="集群架构"><a href="#集群架构" class="headerlink" title="集群架构"></a>集群架构</h1><ul>
-<li>172.16.100.100 node01 kibana</li>
-<li>172.16.100.120 node02 es logstash</li>
-<li>172.16.100.200 master es</li>
-</ul>
-<hr>
-<h1 id="1-部署ES集群"><a href="#1-部署ES集群" class="headerlink" title="1.部署ES集群"></a>1.部署ES集群</h1><h2 id="1-1-创建elasticsearch用户"><a href="#1-1-创建elasticsearch用户" class="headerlink" title="1.1 创建elasticsearch用户"></a>1.1 创建elasticsearch用户</h2><pre><code class="hljs">sudo useradd elasticsearch
-</code></pre>
-<h2 id="1-2-安装JDK，配置JAVA环境"><a href="#1-2-安装JDK，配置JAVA环境" class="headerlink" title="1.2 安装JDK，配置JAVA环境"></a>1.2 安装JDK，配置JAVA环境</h2><pre><code class="hljs">sudo yum install -y java-1.8.0-openjdk java-1.8.0-openjdk-devel
-sudo apt install -y default-jdk
-</code></pre>
-<h2 id="1-3-安装ES"><a href="#1-3-安装ES" class="headerlink" title="1.3 安装ES"></a>1.3 安装ES</h2><pre><code class="hljs">tar -xzvf elasticsearch-6.6.2.tar.gz
-sudo mv elasticsearch-6.6.2 /usr/local/elasticsearch
-</code></pre>
-<h2 id="1-4-创建ES集群配置文件"><a href="#1-4-创建ES集群配置文件" class="headerlink" title="1.4 创建ES集群配置文件"></a>1.4 创建ES集群配置文件</h2><pre><code class="hljs">sudo vi /usr/local/elasticsearch/config/elasticsearch.yml
-
-
-# 设置ES集群名称
-cluster.name: sword
-# 设置节点名称
-node.name: node-master
-# 设置elasticsearch数据存储路径        
-path.data: /usr/local/elasticsearch/data
-# 设置elasticsearch日志存储路径     
-path.logs: /usr/local/elasticsearch/logs
-# 设置elasticsearch监听地址，默认为localhost 
-network.host: 172.16.100.200
-# 设置elasticsearch监听端口
-http.port:9200
-# 设置集ES集群主机组，自动发现节点及选定主节点
-discovery.zen.ping.unicast.hosts: [&quot;172.16.100.120&quot;, &quot;172.16.100.200&quot;]
-
-# centos6需要配置
-bootstrap.memory_lock: false
-bootstrap.system_call_filter: false
-</code></pre>
-<hr>
-<ul>
-<li>注：其余ES节点只需改动节点名称即可</li>
-</ul>
-<h2 id="1-5-配置elasticsearch用户系统资源限制"><a href="#1-5-配置elasticsearch用户系统资源限制" class="headerlink" title="1.5 配置elasticsearch用户系统资源限制"></a>1.5 配置elasticsearch用户系统资源限制</h2><h3 id="1-5-1-配置打开文件最大数"><a href="#1-5-1-配置打开文件最大数" class="headerlink" title="1.5.1 配置打开文件最大数"></a>1.5.1 配置打开文件最大数</h3><pre><code class="hljs">sudo vi /etc/security/limits.conf
+<h1 id="1-部署Elasticsearch"><a href="#1-部署Elasticsearch" class="headerlink" title="1.部署Elasticsearch"></a>1.部署Elasticsearch</h1><h2 id="1-1-配置内核参数"><a href="#1-1-配置内核参数" class="headerlink" title="1.1 配置内核参数"></a>1.1 配置内核参数</h2><h3 id="1-1-1-配置文件打开最大数"><a href="#1-1-1-配置文件打开最大数" class="headerlink" title="1.1.1 配置文件打开最大数"></a>1.1.1 配置文件打开最大数</h3><pre><code class="hljs">sudo vi /etc/security/limits.conf
 
 
 # elasticsearch    soft    nproc           16384
@@ -349,62 +308,71 @@ bootstrap.system_call_filter: false
 elasticsearch    soft    nofile          65536
 elasticsearch    hard    nofile          65536
 </code></pre>
-<h3 id="1-5-2-配置进程最大数，默认为4096，会覆盖掉limits-conf配置"><a href="#1-5-2-配置进程最大数，默认为4096，会覆盖掉limits-conf配置" class="headerlink" title="1.5.2 配置进程最大数，默认为4096，会覆盖掉limits.conf配置"></a>1.5.2 配置进程最大数，默认为4096，会覆盖掉limits.conf配置</h3><pre><code class="hljs">sudo vi /etc/security/limits.d/20-nproc.conf
-
-
-elasticsearch    soft    nproc    4096
-elasticsearch    hard    nproc    4096
-</code></pre>
-<h2 id="1-6-配置内核参数"><a href="#1-6-配置内核参数" class="headerlink" title="1.6 配置内核参数"></a>1.6 配置内核参数</h2><h3 id="1-6-1-设置进程占用VMA-虚拟内存区域-的数量"><a href="#1-6-1-设置进程占用VMA-虚拟内存区域-的数量" class="headerlink" title="1.6.1 设置进程占用VMA(虚拟内存区域)的数量"></a>1.6.1 设置进程占用VMA(虚拟内存区域)的数量</h3><pre><code class="hljs">sudo vi /etc/sysctl.conf
+<h3 id="1-1-2-配置内存映射区最大数"><a href="#1-1-2-配置内存映射区最大数" class="headerlink" title="1.1.2 配置内存映射区最大数"></a>1.1.2 配置内存映射区最大数</h3><pre><code class="hljs">sudo vi /etc/sysctl.conf
 
 
 # 默认为65536
 vm.max_map_count=262144
 </code></pre>
-<h3 id="1-6-2-加载内核参数配置"><a href="#1-6-2-加载内核参数配置" class="headerlink" title="1.6.2 加载内核参数配置"></a>1.6.2 加载内核参数配置</h3><pre><code class="hljs">sudo sysctl -p
+<h3 id="1-1-3-加载内核参数"><a href="#1-1-3-加载内核参数" class="headerlink" title="1.1.3 加载内核参数"></a>1.1.3 加载内核参数</h3><pre><code class="hljs">sudo sysctl -p
 </code></pre>
-<h2 id="1-7-启动ES集群"><a href="#1-7-启动ES集群" class="headerlink" title="1.7 启动ES集群"></a>1.7 启动ES集群</h2><pre><code class="hljs">mkdir /usr/local/elasticsearch/data
-chown -R elasticsearch.elasticsearch /usr/local/elasticsearch
-
-su - elasticsearch
-cd /usr/local/elasticsearch/bin
-nohup ./elasticsearch &amp;
+<h2 id="1-2-配置Java环境"><a href="#1-2-配置Java环境" class="headerlink" title="1.2 配置Java环境"></a>1.2 配置Java环境</h2><h2 id="1-3-安装Elasticsearch"><a href="#1-3-安装Elasticsearch" class="headerlink" title="1.3 安装Elasticsearch"></a>1.3 安装Elasticsearch</h2><pre><code class="hljs">wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.17.29-x86_64.rpm
+sudo rpm -ivh elasticsearch-7.17.29-x86_64.rpm
 </code></pre>
-<h2 id="1-8-查询ES集群状态"><a href="#1-8-查询ES集群状态" class="headerlink" title="1.8 查询ES集群状态"></a>1.8 查询ES集群状态</h2><pre><code class="hljs">curl -XGET &#39;http://172.16.100.200:9200/_cat/nodes?v&#39;
-</code></pre>
-<h1 id="2-部署kibana"><a href="#2-部署kibana" class="headerlink" title="2.部署kibana"></a>2.部署kibana</h1><pre><code class="hljs">tar -xzvf kibana-6.6.2-linux-x86_64.tar.gz
-sudo mv kibana-6.6.2-linux-x86_64 /usr/local/kibana
-</code></pre>
-<h2 id="2-1-创建kibana配置文件"><a href="#2-1-创建kibana配置文件" class="headerlink" title="2.1 创建kibana配置文件"></a>2.1 创建kibana配置文件</h2><pre><code class="hljs">sudo vi /usr/local/kibana/config/kibana.yml
+<h2 id="1-4-创建配置文件"><a href="#1-4-创建配置文件" class="headerlink" title="1.4 创建配置文件"></a>1.4 创建配置文件</h2><pre><code class="hljs">sudo vi /etc/elasticsearch/elasticsearch.yml
 
 
-# 设置kibana监听端口
+# 设置ES集群名称
+cluster.name: ops
+# 设置节点名称，集群唯一标识，不可重复
+node.name: node01
+# 设置数据存储路径        
+path.data: /var/lib/elasticsearch
+# 设置日志存储路径     
+path.logs: /var/log/elasticsearch
+# 设置监听地址，默认为localhost 
+network.host: 172.16.100.121
+# 设置监听端口
+http.port:9200
+# 设置集集群主机组，自动发现节点及选定主节点
+discovery.zen.ping.unicast.hosts: [&quot;172.16.100.121&quot;, &quot;172.16.100.122&quot;,&quot;172.16.100.123&quot;]
+</code></pre>
+<h2 id="1-5-启动Elasticsearch"><a href="#1-5-启动Elasticsearch" class="headerlink" title="1.5 启动Elasticsearch"></a>1.5 启动Elasticsearch</h2><pre><code class="hljs">sudo systemctl start elasticsearch.service
+</code></pre>
+<h2 id="1-6-验证集群状态"><a href="#1-6-验证集群状态" class="headerlink" title="1.6 验证集群状态"></a>1.6 验证集群状态</h2><pre><code class="hljs">curl -XGET &#39;http://172.16.100.121:9200/_cat/nodes?v&#39;
+</code></pre>
+<h1 id="2-部署kibana"><a href="#2-部署kibana" class="headerlink" title="2.部署kibana"></a>2.部署kibana</h1><pre><code class="hljs">wget https://artifacts.elastic.co/downloads/kibana/kibana-7.17.29-x86_64.rpm
+sudo rpm -ivh kibana-7.17.29-x86_64.rpm
+</code></pre>
+<h2 id="2-1-创建配置文件"><a href="#2-1-创建配置文件" class="headerlink" title="2.1 创建配置文件"></a>2.1 创建配置文件</h2><pre><code class="hljs">sudo vi /etc/kibana/kibana.yml
+
+
+# 设置监听端口
 server.port: 5601
-# 设置kibana监听地址
+# 设置监听地址
 server.host: &quot;172.16.100.150&quot;
-# 设置elasticsearch地址
-elasticsearch.hosts: [&quot;http://172.16.100.200:9200&quot;]
+# 设置Elasticsearch集群地址
+elasticsearch.hosts: [&quot;http://172.16.100.121:9200&quot;,&quot;http://172.16.100.121:9200&quot;,&quot;http://172.16.100.121:9200&quot;]
 </code></pre>
-<h2 id="2-2-启动kibana"><a href="#2-2-启动kibana" class="headerlink" title="2.2.启动kibana"></a>2.2.启动kibana</h2><pre><code class="hljs">cd /usr/local/kibana/bin
-nohup ./kibana &amp;
+<h2 id="2-2-启动kibana"><a href="#2-2-启动kibana" class="headerlink" title="2.2.启动kibana"></a>2.2.启动kibana</h2><pre><code class="hljs">sudo systemctl start kibana.service 
 </code></pre>
-<h1 id="3-部署logstash"><a href="#3-部署logstash" class="headerlink" title="3.部署logstash"></a>3.部署logstash</h1><pre><code class="hljs">tar -xzvf logstash-6.6.2.tar.gz
-sudo mv logstash-6.6.2 /usr/local/logstash
+<h1 id="3-部署Logstash"><a href="#3-部署Logstash" class="headerlink" title="3.部署Logstash"></a>3.部署Logstash</h1><pre><code class="hljs">wget https://artifacts.elastic.co/downloads/logstash/logstash-7.17.29-x86_64.rpm
+sudo rpm -ivh logstash-7.17.29-x86_64.rpm
 </code></pre>
-<h2 id="3-1-创建logstash解析配置文件"><a href="#3-1-创建logstash解析配置文件" class="headerlink" title="3.1 创建logstash解析配置文件"></a>3.1 创建logstash解析配置文件</h2><pre><code class="hljs">vi /usr/local/logstash/config/syslog.yml
+<h2 id="3-1-创建解析配置文件"><a href="#3-1-创建解析配置文件" class="headerlink" title="3.1 创建解析配置文件"></a>3.1 创建解析配置文件</h2><pre><code class="hljs">sudo vi /etc/logstash/conf.d/syslog.conf
 
 
-# 定义日志源
+# 配置日志源
 input &#123;
 
   file &#123;
-    # 设置源日志文件路径
+    # 设置日志文件路径
     path =&gt; [&quot;/var/log/messages&quot;]
-    # 设置日志类型，相当于关系数据库中的table
+    # 设置日志类型，相当于关系数据库的table
     type =&gt; &quot;system&quot;
-    # 设置从哪里开始收集日志
+    # 设置日志读取位置
     start_position =&gt; &quot;beginning&quot;
-    # 定义监听端口
+    # 设置监听端口
     # port =&gt; 10514
   &#125;
 
@@ -412,49 +380,44 @@ input &#123;
     path =&gt; [&quot;/var/log/secure&quot;]
     type =&gt; &quot;secure&quot;
     start_position =&gt; &quot;beginning&quot;
+  &#125;
+&#125;
+
+# 配置日志过滤规则
+# filter &#123;
+#	&#125;
+
+# 配置日志输出
+output &#123;
+
+  if [type] == &quot;system&quot; &#123;
+
+    # 输出到Elasticsearch
+    elasticsearch &#123;
+      # 设置elasticsearch集群
+      hosts =&gt; [&quot;172.16.100.121:9200&quot;,&quot;172.16.100.122:9200&quot;,&quot;172.16.100.123:9200&quot;]
+      # 设置日志存储的索引名称，相当于关系型数据库的database
+      index =&gt; &quot;system-%&#123;+YYYY.MM.dd&#125;&quot;
     &#125;
   &#125;
 
-  # 定义日志过滤规则
-  # filter &#123;
-  #	&#125;
+  if [type] == &quot;secure&quot; &#123;
 
-  # 定义日志输出
-  output &#123;
-
-    if [type] == &quot;system&quot; &#123;
-
-      # 输出到es
-      elasticsearch &#123;
-      # 设置es地址与端口，多个用逗号隔开
-      hosts =&gt; [&quot;172.16.100.200:9200&quot;]
-      # 设置日志的索引名称，相当于关系型数据库中的database
-      index =&gt; &quot;system-%&#123;+YYYY.MM.dd&#125;&quot;
-      &#125;
+    elasticsearch &#123;
+      hosts =&gt; [&quot;172.16.100.121:9200&quot;,&quot;172.16.100.122:9200&quot;,&quot;172.16.100.123:9200&quot;]
+      index =&gt; &quot;secure-%&#123;+YYYY.MM.dd&#125;&quot;
     &#125;
+  &#125;
 
-    if [type] == &quot;secure&quot; &#123;
-
-      elasticsearch &#123;
-        hosts =&gt; [&quot;172.16.100.200:9200&quot;]
-        index =&gt; &quot;secure-%&#123;+YYYY.MM.dd&#125;&quot;
-      &#125;
-    &#125;
-
-  # 输出到当前终端
+  # 配置输出到当前终端，用于调试
   stdout &#123; codec =&gt; rubydebug &#125;
 &#125;
 </code></pre>
-<h2 id="3-2-启动logstash"><a href="#3-2-启动logstash" class="headerlink" title="3.2 启动logstash"></a>3.2 启动logstash</h2><pre><code class="hljs">cd /usr/local/logstash/bin
-
-# 检测配置文件的语法
-./logstash -f /etc/logstash/conf.d/syslog.conf -t
-
-# 后台启动logstash
-nohup ./logstash -f /usr/local/logstash/config/syslog.conf &gt; nohup.log &amp;
+<h2 id="3-2-启动Logstash"><a href="#3-2-启动Logstash" class="headerlink" title="3.2 启动Logstash"></a>3.2 启动Logstash</h2><h3 id="3-2-1-检测配置文件语法"><a href="#3-2-1-检测配置文件语法" class="headerlink" title="3.2.1 检测配置文件语法"></a>3.2.1 检测配置文件语法</h3><pre><code class="hljs">sudo /usr/share/logstash/bin/logstash -f /etc/logstash/conf.d/syslog.conf -t
 </code></pre>
-<h1 id="4-登陆kibana查看日志分析效果"><a href="#4-登陆kibana查看日志分析效果" class="headerlink" title="4.登陆kibana查看日志分析效果"></a>4.登陆kibana查看日志分析效果</h1><p><a target="_blank" rel="noopener" href="http://172.16.100.200:5601/">http://172.16.100.200:5601</a></p>
-<hr>
+<h3 id="3-2-2-启动Logstash"><a href="#3-2-2-启动Logstash" class="headerlink" title="3.2.2 启动Logstash"></a>3.2.2 启动Logstash</h3><pre><code class="hljs">systemctl start logstash.service 
+</code></pre>
+<h1 id="4-验证ELK"><a href="#4-验证ELK" class="headerlink" title="4.验证ELK"></a>4.验证ELK</h1><hr>
 <h1 id="参考文档"><a href="#参考文档" class="headerlink" title="参考文档"></a>参考文档</h1><ul>
 <li><a target="_blank" rel="noopener" href="http://www.cnblogs.com/yuhuLin/p/7018858.html">http://www.cnblogs.com/yuhuLin/p/7018858.html</a></li>
 <li><a target="_blank" rel="noopener" href="https://blog.51cto.com/xiaorenwutest/2135897">https://blog.51cto.com/xiaorenwutest/2135897</a></li>
@@ -533,7 +496,7 @@ nohup ./logstash -f /usr/local/logstash/config/syslog.conf &gt; nohup.log &amp;
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2026年12月2日</div>
+          <div>2026年12月3日</div>
         </div>
       
       <div class="license-meta-item">
