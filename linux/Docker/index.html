@@ -16,15 +16,15 @@
   <meta name="author" content="扬帆">
   <meta name="keywords" content="">
   
-    <meta name="description" content="Docker，由go语言基于是Linux容器（LXC）等技术开发的开源应用容器引擎，致力于实现轻量级的操作系统虚拟化解决方案，是当前最热门的容器化技术之一。相比于传统的虚拟化技术，容器是在操作系统层面上实现的虚拟化，直接复用本地主机的操作系统，而传统的虚拟化方式则是在硬件层面实现  docker与虚拟机 两者都是虚拟化资源管理技术，是将计算机的各种实体资源，如服务器、网络、内存等抽象转化后呈现出来">
+    <meta name="description" content="Docker，由GO语言基于Linux容器（LXC）技术开发的开源应用容器引擎，致力于实现轻量级的操作系统虚拟化解决方案，是当前最热门的容器化技术之一。相比于传统的虚拟化技术，容器是在操作系统层面上实现的虚拟化，直接复用本地主机的操作系统，而传统的虚拟化方式则是在硬件层面实现  Docker与虚拟机 两者都是虚拟化资源管理技术，是将计算机的各种实体资源，如服务器、网络、内存等抽象转化后呈现出来，使">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Docker的安装与配置">
 <meta property="og:url" content="https://hfsxs.github.io/linux/Docker/index.html">
 <meta property="og:site_name" content="扬帆">
-<meta property="og:description" content="Docker，由go语言基于是Linux容器（LXC）等技术开发的开源应用容器引擎，致力于实现轻量级的操作系统虚拟化解决方案，是当前最热门的容器化技术之一。相比于传统的虚拟化技术，容器是在操作系统层面上实现的虚拟化，直接复用本地主机的操作系统，而传统的虚拟化方式则是在硬件层面实现  docker与虚拟机 两者都是虚拟化资源管理技术，是将计算机的各种实体资源，如服务器、网络、内存等抽象转化后呈现出来">
+<meta property="og:description" content="Docker，由GO语言基于Linux容器（LXC）技术开发的开源应用容器引擎，致力于实现轻量级的操作系统虚拟化解决方案，是当前最热门的容器化技术之一。相比于传统的虚拟化技术，容器是在操作系统层面上实现的虚拟化，直接复用本地主机的操作系统，而传统的虚拟化方式则是在硬件层面实现  Docker与虚拟机 两者都是虚拟化资源管理技术，是将计算机的各种实体资源，如服务器、网络、内存等抽象转化后呈现出来，使">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-03-18T07:55:57.000Z">
-<meta property="article:modified_time" content="2025-03-30T14:18:43.476Z">
+<meta property="article:modified_time" content="2026-12-09T14:42:57.058Z">
 <meta property="article:author" content="扬帆">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="云计算">
@@ -240,7 +240,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.2k 字
+          3.6k 字
         
       </span>
     
@@ -251,7 +251,7 @@
         
         
         
-          27 分钟
+          30 分钟
         
       </span>
     
@@ -294,69 +294,87 @@
             
               <div class="markdown-body">
                 
-                <p>Docker，由go语言基于是Linux容器（LXC）等技术开发的开源应用容器引擎，致力于实现轻量级的操作系统虚拟化解决方案，是当前最热门的容器化技术之一。相比于传统的虚拟化技术，容器是在操作系统层面上实现的虚拟化，直接复用本地主机的操作系统，而传统的虚拟化方式则是在硬件层面实现</p>
+                <p>Docker，由GO语言基于Linux容器（LXC）技术开发的开源应用容器引擎，致力于实现轻量级的操作系统虚拟化解决方案，是当前最热门的容器化技术之一。相比于传统的虚拟化技术，容器是在操作系统层面上实现的虚拟化，直接复用本地主机的操作系统，而传统的虚拟化方式则是在硬件层面实现</p>
 <hr>
-<h3 id="docker与虚拟机"><a href="#docker与虚拟机" class="headerlink" title="docker与虚拟机"></a>docker与虚拟机</h3><ul>
+<h1 id="Docker与虚拟机"><a href="#Docker与虚拟机" class="headerlink" title="Docker与虚拟机"></a>Docker与虚拟机</h1><ul>
 <li><p>两者都是虚拟化资源管理技术，是将计算机的各种实体资源，如服务器、网络、内存等抽象转化后呈现出来，使用户以更好的方式来应用这些资源。虚拟化目标往往是为了在同一个主机上运行多个系统或者应用，从而提高资源的利用率，降低成本，方便管理及容错容</p>
 </li>
 <li><p>虚拟机是在硬件层面实现虚拟化，需要有额外的虚拟机管理应用和虚拟机操作系统，运行的是完整的操作系统。虚拟机擅长于彻底隔离整个运行环境，如云服务提供商通常采用虚拟机技术隔离不同的用户</p>
 </li>
-<li><p>docker容器技术是在操作系统层面上实现虚拟化，运行的是不完整的操作系统当然也能运行完整的操作系统，通常用于隔离不同的应用，如前端、后端及数据库</p>
+<li><p>Docker容器技术是在操作系统层面上实现虚拟化，运行的是不完整的操作系统当然也能运行完整的操作系统，通常用于隔离不同的应用，如前端、后端及数据库</p>
 </li>
 </ul>
 <hr>
-<p>简单来说，虚拟机是虚拟出一台服务器来运行应用程序，docker只是虚拟出了保障应用程序的运行所需的环境</p>
-<h3 id="体系架构"><a href="#体系架构" class="headerlink" title="体系架构"></a>体系架构</h3><p>docker是典型的C&#x2F;S架构，其中docker daemon作为server端接受client的请求，然后进行处理，如容器的创建、运行、分发。两者可以运行在一个机器上，也可通过socket或者RESTful API通信</p>
+<p>简单来说，虚拟机是虚拟出一台服务器来运行应用程序，Docker只是虚拟出了保障应用程序的运行所需的环境</p>
+<h1 id="体系架构"><a href="#体系架构" class="headerlink" title="体系架构"></a>体系架构</h1><p>Docker是典型的C&#x2F;S架构，其中Docker守护进程作为Server端接受Client的请求，然后进行处理，如容器的创建、运行、分发等。两者可以运行在一个机器上，也可通过Socket或RESTful API通信</p>
 <ul>
-<li><p>docker daemon，即docker守护进程，一般在宿主主机后台运行，用户并不直接和守护进程进行交互，而是通过 Docker client间接和其通信</p>
+<li><p>Docker Daemon，即Docker守护进程，一般在宿主主机后台运行，用户并不直接和守护进程进行交互，而是通过 Docker Client间接和其通信</p>
 </li>
-<li><p>Docker client，即docker客户端，实际是docker的二进制程序，是用户与 Docker 交互方式，接收用户指令并且与后台的docker守护进程通信</p>
-</li>
-</ul>
-<hr>
-<h3 id="底层实现"><a href="#底层实现" class="headerlink" title="底层实现"></a>底层实现</h3><p>docker底层的两个核心技术是Namespaces和Control groups</p>
-<h5 id="1-Namespaces，即命名空间，用于容器资源的隔离"><a href="#1-Namespaces，即命名空间，用于容器资源的隔离" class="headerlink" title="1.Namespaces，即命名空间，用于容器资源的隔离"></a>1.Namespaces，即命名空间，用于容器资源的隔离</h5><ul>
-<li><p>pid namespace，进程隔离，不同namespace中可以有相同pid。所有LXC进程在docker中的父进程为docker进程，每个lxc进程具有不同的namespace</p>
-</li>
-<li><p>net namespace，网络隔离，虽然pid namespace实现了进程的隔离，但网络端口还是共享宿主机端口，每个net namespace有独立的network、devices、IP addresses、IP routing tables、&#x2F;proc&#x2F;net等目录，从而实现了容器的网络隔离。docker默认采用veth的方式将容器中的虚拟网卡同宿主机上的docker bridge:docker0相连接</p>
-</li>
-<li><p>ipc namespace，进程通信隔离，容器间进程交互还是采用linux常见的进程间交互方法 (interprocess communication，即IPC)，包括常见的信号量、消息队列和共享内存，容器进程间的交互实际上还是宿主机上具有相同pid namespace中的进程间交互</p>
-</li>
-<li><p>mnt namespace，文件系统隔离，类似chroot，将一个进程放到一个特定的目录执行。mnt namespace允许不同namespace的进程看到不同的文件结构，这样每个namespace中的进程所看到的文件目录就被隔离开了。在容器里看到的文件系统就是一个完整的linux系统，有&#x2F;etc、&#x2F;lib等，通过chroot来实现</p>
-</li>
-<li><p>uts namespace，UNIX分时隔离，即UNIX Time-sharing System，允许每个容器拥有独立的hostname和domain name，使其在网络上可以被视作一个独立的节点而非宿主机上的一个进程</p>
-</li>
-<li><p>user namespace，用户隔离，允许每个容器可以有不同的user和group id，容器内部的用户是独立的存在，可以用于在容器内部执行程序而不是一定要用宿主机上的用户</p>
+<li><p>Docker Client，即Docker客户端，实际是Docker的二进制程序，是用户与 Docker 交互方式，接收用户指令并且与后台的Docker守护进程通信</p>
 </li>
 </ul>
 <hr>
-<h4 id="2-cgroups，Control-groups，即控制组，用于资源的配额与度量"><a href="#2-cgroups，Control-groups，即控制组，用于资源的配额与度量" class="headerlink" title="2.cgroups，Control groups，即控制组，用于资源的配额与度量"></a>2.cgroups，Control groups，即控制组，用于资源的配额与度量</h4><p>Namespaces实现了容器操作系统层的隔离，对外展现出一种独立计算机的能力，但不同的namespace之间资源还是会相互竞争，这就需要类似ulimit来管理每个容器所能使用的资源，控制组就是用于实现这个功能  </p>
-<h3 id="核心概念"><a href="#核心概念" class="headerlink" title="核心概念"></a>核心概念</h3><ul>
-<li>镜像，images，只读的模版，类似于虚拟机的镜像，用于创建容器  </li>
-<li>容器，container，由镜像创建的可运行实例，类似于linux系统环境，用于运行和隔离应用程序  </li>
-<li>仓库，repository，镜像的集中存放地，分为公共仓库和私有仓库，多个仓库组成仓库注册服务器</li>
+<h1 id="底层实现"><a href="#底层实现" class="headerlink" title="底层实现"></a>底层实现</h1><p>Docker底层的两个核心技术是Namespaces和Control Groups</p>
+<h2 id="1-Namespaces，即命名空间，用于容器资源的隔离"><a href="#1-Namespaces，即命名空间，用于容器资源的隔离" class="headerlink" title="1.Namespaces，即命名空间，用于容器资源的隔离"></a>1.Namespaces，即命名空间，用于容器资源的隔离</h2><ul>
+<li><p>PID Namespace，进程隔离，不同Namespace中可以有相同PID。所有LXC进程在Docker中的父进程为Docker进程，每个lxc进程具有不同的Namespace</p>
+</li>
+<li><p>Net Namespace，网络隔离，虽然PID Namespace实现了进程的隔离，但网络端口还是共享宿主机端口，每个Net Namespace有独立的Network、Devices、IP Addresses、IP Routing Tables、&#x2F;proc&#x2F;net等目录，从而实现了容器的网络隔离。Docker默认采用Veth的方式将容器中的虚拟网卡同宿主机上的Docker bridge:Docker0相连接</p>
+</li>
+<li><p>IPC Namespace，进程通信隔离，容器间进程交互还是采用Linux常见的进程间交互方法 (Interprocess Communication，即IPC)，包括常见的信号量、消息队列和共享内存，容器进程间的交互实际上还是宿主机上具有相同PID Namespace中的进程间交互</p>
+</li>
+<li><p>MNT Namespace，文件系统隔离，类似Chroot，将一个进程放到一个特定的目录执行。MNT Namespace允许不同Namespace的进程看到不同的文件结构，这样每个Namespace中的进程所看到的文件目录就被隔离开了。在容器里看到的文件系统就是一个完整的Linux系统，有&#x2F;etc、&#x2F;lib等，通过chroot来实现</p>
+</li>
+<li><p>UTS Namespace，UNIX分时隔离，即UNIX Time-sharing System，允许每个容器拥有独立的Hostname和Domain Name，使其在网络上可以被视作一个独立的节点而非宿主机上的一个进程</p>
+</li>
+<li><p>User Namespace，用户隔离，允许每个容器可以有不同的User和Group ID，容器内部的用户是独立的存在，可以用于在容器内部执行程序而不是一定要用宿主机上的用户</p>
+</li>
 </ul>
 <hr>
-<h1 id="1-下载安装包"><a href="#1-下载安装包" class="headerlink" title="1.下载安装包"></a>1.下载安装包</h1><pre><code class="hljs">wget https://download.docker.com/linux/static/stable/x86_64/docker-19.03.12.tgz
+<h2 id="2-Cgroups，Control-Groups，即控制组，用于资源的配额与度量"><a href="#2-Cgroups，Control-Groups，即控制组，用于资源的配额与度量" class="headerlink" title="2.Cgroups，Control Groups，即控制组，用于资源的配额与度量"></a>2.Cgroups，Control Groups，即控制组，用于资源的配额与度量</h2><p>Namespaces实现了容器操作系统层的隔离，对外展现出一种独立计算机的能力，但不同的Namespace之间资源还是会相互竞争，这就需要类似ulimit来管理每个容器所能使用的资源，控制组就是用于实现这个功能  </p>
+<h1 id="核心概念"><a href="#核心概念" class="headerlink" title="核心概念"></a>核心概念</h1><ul>
+<li>镜像，Images，只读的模版，类似于虚拟机的镜像，用于创建容器  </li>
+<li>容器，Container，由镜像创建的可运行实例，类似于Linux系统环境，用于运行和隔离应用程序  </li>
+<li>仓库，Repository，镜像的集中存放地，分为公共仓库和私有仓库，多个仓库组成仓库注册服务器</li>
+</ul>
+<hr>
+<h1 id="1-配置内核参数"><a href="#1-配置内核参数" class="headerlink" title="1.配置内核参数"></a>1.配置内核参数</h1><h2 id="1-1-创建配置文件"><a href="#1-1-创建配置文件" class="headerlink" title="1.1 创建配置文件"></a>1.1 创建配置文件</h2><pre><code class="hljs">sudo vi /etc/sysctl.d/docker.conf
+
+# 开启IPv4数据包转发，默认为0，表示关闭
+net.ipv4.ip_forward=1
 </code></pre>
-<h1 id="2-安装docker"><a href="#2-安装docker" class="headerlink" title="2.安装docker"></a>2.安装docker</h1><pre><code class="hljs"># sudo apt-get update &amp;&amp; sudo apt-get install -y docker.io  
+<h2 id="1-2-加载内核参数"><a href="#1-2-加载内核参数" class="headerlink" title="1.2 加载内核参数"></a>1.2 加载内核参数</h2><pre><code class="hljs">sudo sysctl -p
+</code></pre>
+<h1 id="2-下载安装包"><a href="#2-下载安装包" class="headerlink" title="2.下载安装包"></a>2.下载安装包</h1><pre><code class="hljs">wget https://download.docker.com/linux/static/stable/x86_64/docker-19.03.12.tgz
+</code></pre>
+<h1 id="3-安装Docker"><a href="#3-安装Docker" class="headerlink" title="3.安装Docker"></a>3.安装Docker</h1><pre><code class="hljs"># sudo apt-get update &amp;&amp; sudo apt-get install -y docker.io  
 # curl -fsSL https://get.docker.com -o get-docker.sh &amp;&amp; sh get-docker.sh  
 
 tar -xvf docker-19.03.12.tgz  
 sudo cp docker/* /usr/bin 
 </code></pre>
-<h1 id="3-配置仓库加速"><a href="#3-配置仓库加速" class="headerlink" title="3.配置仓库加速"></a>3.配置仓库加速</h1><pre><code class="hljs">sudo mkdir -p /etc/docker
+<h1 id="4-创建配置文件"><a href="#4-创建配置文件" class="headerlink" title="4.创建配置文件"></a>4.创建配置文件</h1><pre><code class="hljs">sudo mkdir -p /etc/docker
 sudo vi /etc/docker/daemon.json  
 
 
 &#123;  
+  &quot;data-root&quot;: &quot;/var/lib/docker&quot;,
+  &quot;storage-driver&quot;: &quot;overlay2&quot;,
+  &quot;live-restore&quot;: true,
+  &quot;log-driver&quot;: &quot;json-file&quot;,
+  &quot;log-opts&quot;: &#123;
+    &quot;max-size&quot;: &quot;500m&quot;,
+    &quot;max-file&quot;: &quot;30&quot;,
+    &quot;compress&quot;: &quot;true&quot;
+  &#125;,
+  &quot;exec-opts&quot;: [&quot;native.cgroupdriver=systemd&quot;],
+  &quot;insecure-registries&quot;: [&quot;reg.ops.com&quot;],
   &quot;registry-mirrors&quot;: [  
-  &quot;https://registry.docker-cn.com&quot;,  
-  &quot;https://docker.mirrors.ustc.edu.cn&quot;  
-  ]  
-&#125;  
+    &quot;https://registry.docker-cn.com&quot;,  
+    &quot;https://docker.mirrors.ustc.edu.cn&quot;  
+  ] 
+&#125;   
 </code></pre>
-<h1 id="4-创建启动脚本"><a href="#4-创建启动脚本" class="headerlink" title="4.创建启动脚本"></a>4.创建启动脚本</h1><pre><code class="hljs">sudo vi /lib/systemd/system/docker.service  
+<h1 id="5-创建启动脚本"><a href="#5-创建启动脚本" class="headerlink" title="5.创建启动脚本"></a>5.创建启动脚本</h1><pre><code class="hljs">sudo vi /lib/systemd/system/docker.service  
 
 
 [Unit]
@@ -382,27 +400,15 @@ StartLimitInterval=60s
 [Install]  
 WantedBy=multi-user.target  
 </code></pre>
-<h1 id="5-启动Docker"><a href="#5-启动Docker" class="headerlink" title="5.启动Docker"></a>5.启动Docker</h1><pre><code class="hljs">sudo systemctl daemon-reload 
+<h1 id="6-启动Docker"><a href="#6-启动Docker" class="headerlink" title="6.启动Docker"></a>6.启动Docker</h1><pre><code class="hljs">sudo systemctl daemon-reload 
 sudo systemctl start docker.service
 sudo systemctl enable docker.service 
 </code></pre>
-<h1 id="6-拉取镜像"><a href="#6-拉取镜像" class="headerlink" title="6.拉取镜像"></a>6.拉取镜像</h1><pre><code class="hljs"># 官方公共镜像仓库中搜索nginx镜像  
-sudo docker search nginx  
-
-# 拉取nginx镜像到本地  
-sudo docker pull nginx  
-
-# 查看本地镜像  
-sudo docker images
+<h1 id="7-拉取镜像"><a href="#7-拉取镜像" class="headerlink" title="7.拉取镜像"></a>7.拉取镜像</h1><pre><code class="hljs"># 拉取Nginx镜像到本地  
+sudo docker pull nginx
 </code></pre>
-<h1 id="7-创建容器"><a href="#7-创建容器" class="headerlink" title="7.创建容器"></a>7.创建容器</h1><pre><code class="hljs"># 创建nginx容器实例，使之后台运行，暴露80端口  
-sudo docker run --name nginx -p 80:80 -d nginx  
-
-# 查看所有容器实例
-sudo docker ps -a  
-
-# 查看nginx实例日志
-sudo docker logs nginx
+<h1 id="8-创建容器"><a href="#8-创建容器" class="headerlink" title="8.创建容器"></a>8.创建容器</h1><pre><code class="hljs"># 创建Nginx容器
+sudo docker run -d -it nginx  
 </code></pre>
 
                 
@@ -476,7 +482,7 @@ sudo docker logs nginx
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2025年3月30日</div>
+          <div>2026年12月9日</div>
         </div>
       
       <div class="license-meta-item">
