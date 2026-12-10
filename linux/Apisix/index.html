@@ -16,15 +16,15 @@
   <meta name="author" content="扬帆">
   <meta name="keywords" content="">
   
-    <meta name="description" content="Apisix，基于Nginx和OpenResty开发的Apache软件基金会旗下的开源云原生API网关，用于处理API和微服务流量，动态、实时、高性能。Apisix通常用作业务的流量入口，提供动态路由、动态上游、负载均衡、认证鉴权、动态证书、A&#x2F;B测试、灰度发布（金丝雀发布）、蓝绿部署、限速熔断、安全防护、监控报警、指标观测、服务治理等功能 1.Etcd集群部署1.1 下载安装包wget">
+    <meta name="description" content="Apisix，基于Nginx和OpenResty开发的Apache软件基金会旗下的开源云原生API网关，用于处理API和微服务流量，动态、实时、高性能。Apisix通常用作业务的流量入口，提供动态路由、动态上游、负载均衡、认证鉴权、动态证书、A&#x2F;B测试、灰度发布（金丝雀发布）、蓝绿部署、限速熔断、安全防护、服务治理等功能。此外，Apisix还具备强大的可观测性，可集成Prometheus">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Apisix集群部署">
 <meta property="og:url" content="https://hfsxs.github.io/linux/Apisix/index.html">
 <meta property="og:site_name" content="扬帆">
-<meta property="og:description" content="Apisix，基于Nginx和OpenResty开发的Apache软件基金会旗下的开源云原生API网关，用于处理API和微服务流量，动态、实时、高性能。Apisix通常用作业务的流量入口，提供动态路由、动态上游、负载均衡、认证鉴权、动态证书、A&#x2F;B测试、灰度发布（金丝雀发布）、蓝绿部署、限速熔断、安全防护、监控报警、指标观测、服务治理等功能 1.Etcd集群部署1.1 下载安装包wget">
+<meta property="og:description" content="Apisix，基于Nginx和OpenResty开发的Apache软件基金会旗下的开源云原生API网关，用于处理API和微服务流量，动态、实时、高性能。Apisix通常用作业务的流量入口，提供动态路由、动态上游、负载均衡、认证鉴权、动态证书、A&#x2F;B测试、灰度发布（金丝雀发布）、蓝绿部署、限速熔断、安全防护、服务治理等功能。此外，Apisix还具备强大的可观测性，可集成Prometheus">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-09T02:49:13.000Z">
-<meta property="article:modified_time" content="2026-12-10T03:09:55.620Z">
+<meta property="article:modified_time" content="2026-12-10T03:34:20.873Z">
 <meta property="article:author" content="扬帆">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="云计算">
@@ -242,7 +242,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          4.1k 字
+          4.5k 字
         
       </span>
     
@@ -253,7 +253,7 @@
         
         
         
-          35 分钟
+          38 分钟
         
       </span>
     
@@ -296,7 +296,11 @@
             
               <div class="markdown-body">
                 
-                <p>Apisix，基于Nginx和OpenResty开发的Apache软件基金会旗下的开源云原生API网关，用于处理API和微服务流量，动态、实时、高性能。Apisix通常用作业务的流量入口，提供动态路由、动态上游、负载均衡、认证鉴权、动态证书、A&#x2F;B测试、灰度发布（金丝雀发布）、蓝绿部署、限速熔断、安全防护、监控报警、指标观测、服务治理等功能</p>
+                <p>Apisix，基于Nginx和OpenResty开发的Apache软件基金会旗下的开源云原生API网关，用于处理API和微服务流量，动态、实时、高性能。Apisix通常用作业务的流量入口，提供动态路由、动态上游、负载均衡、认证鉴权、动态证书、A&#x2F;B测试、灰度发布（金丝雀发布）、蓝绿部署、限速熔断、安全防护、服务治理等功能。此外，Apisix还具备强大的可观测性，可集成Prometheus、Grafana、SkyWalking等工具进行实时的日志分析、指标监控和链路追踪</p>
+<h1 id="体系架构"><a href="#体系架构" class="headerlink" title="体系架构"></a>体系架构</h1><p>Apisix整体上划分为三层，即数据层、控制层和插件层</p>
+<h2 id="1-数据层"><a href="#1-数据层" class="headerlink" title="1.数据层"></a>1.数据层</h2><p>数据层，由无状态的NGINX&#x2F;OpenResty和Lua脚本组成，用于处理请求流量，实现路由匹配、负载均衡、鉴权等逻辑，不直接存储数据</p>
+<h2 id="2-控制面"><a href="#2-控制面" class="headerlink" title="2.控制面"></a>2.控制面</h2><p>控制层，Etcd集群，用于存储配置并实时下发，即Admin管理接口接收配置变更随后写入Etcd集群，数据层通过Watch机制监听变更并加载到内存，配置更新毫秒级生效，无需重启或Reload</p>
+<h2 id="3-插件层"><a href="#3-插件层" class="headerlink" title="3.插件层"></a>3.插件层</h2><p>插件层，扩展模块，内置的大量插件用于流量管理、安全认证、可观测性、请求&#x2F;响应转换等场景，可通过配置动态启用或禁用。此外，还支持Go、Java、Python、Wasm等语言编写插件，开发门槛大大降低</p>
 <h1 id="1-Etcd集群部署"><a href="#1-Etcd集群部署" class="headerlink" title="1.Etcd集群部署"></a>1.Etcd集群部署</h1><h2 id="1-1-下载安装包"><a href="#1-1-下载安装包" class="headerlink" title="1.1 下载安装包"></a>1.1 下载安装包</h2><pre><code class="hljs">wget https://github.com/etcd-io/etcd/releases/download/v3.5.4/etcd-v3.5.4-linux-amd64.tar.gz
 </code></pre>
 <h2 id="1-2-安装Etcd"><a href="#1-2-安装Etcd" class="headerlink" title="1.2 安装Etcd"></a>1.2 安装Etcd</h2><pre><code class="hljs">tar -xzvf etcd-v3.5.4-linux-amd64.tar.gz &amp;&amp; sudo mkdir -p /opd/etcd
