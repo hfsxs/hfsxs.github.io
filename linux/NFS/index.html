@@ -16,15 +16,15 @@
   <meta name="author" content="扬帆">
   <meta name="keywords" content="">
   
-    <meta name="description" content="1. 部署NFS服务器yum install -y nfs-utils apt install -y nfs-kernel-server  1.2 创建共享目录mkdir -p &#x2F;data &amp;&amp; chmod 755 &#x2F;data  1.3 创建配置文件vi &#x2F;etc&#x2F;exports   &#x2F;data 172.16.100.0&#x2F;24(rw,no_root_squash,sync,inse">
+    <meta name="description" content="NFS，‌Network File System，即网络文件系统，Linux内核集成的文件存储系统，基于SUN公司开发的NFS文件存储协议实现，能让用户像访问本地硬盘一样访问远程服务器的文件，主要用于Linux环境的文件共享。NFS属于典型的C&#x2F;S架构，服务器以目录树的方式将本地的目录及文件共享出来，客户端挂载服务器共享的目录即可直接读、写、修改文件与文件夹，无需关心服务器管理底层文件系">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Linux系统部署NFS文件存储服务器">
 <meta property="og:url" content="https://hfsxs.github.io/linux/NFS/index.html">
 <meta property="og:site_name" content="扬帆">
-<meta property="og:description" content="1. 部署NFS服务器yum install -y nfs-utils apt install -y nfs-kernel-server  1.2 创建共享目录mkdir -p &#x2F;data &amp;&amp; chmod 755 &#x2F;data  1.3 创建配置文件vi &#x2F;etc&#x2F;exports   &#x2F;data 172.16.100.0&#x2F;24(rw,no_root_squash,sync,inse">
+<meta property="og:description" content="NFS，‌Network File System，即网络文件系统，Linux内核集成的文件存储系统，基于SUN公司开发的NFS文件存储协议实现，能让用户像访问本地硬盘一样访问远程服务器的文件，主要用于Linux环境的文件共享。NFS属于典型的C&#x2F;S架构，服务器以目录树的方式将本地的目录及文件共享出来，客户端挂载服务器共享的目录即可直接读、写、修改文件与文件夹，无需关心服务器管理底层文件系">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-02T02:45:34.000Z">
-<meta property="article:modified_time" content="2025-03-19T02:09:21.514Z">
+<meta property="article:modified_time" content="2026-12-17T01:37:08.451Z">
 <meta property="article:author" content="扬帆">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="云计算">
@@ -240,7 +240,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          942 字
+          706 字
         
       </span>
     
@@ -251,7 +251,7 @@
         
         
         
-          8 分钟
+          6 分钟
         
       </span>
     
@@ -294,7 +294,8 @@
             
               <div class="markdown-body">
                 
-                <h1 id="1-部署NFS服务器"><a href="#1-部署NFS服务器" class="headerlink" title="1. 部署NFS服务器"></a>1. 部署NFS服务器</h1><pre><code class="hljs">yum install -y nfs-utils
+                <p>NFS，‌Network File System，即网络文件系统，Linux内核集成的文件存储系统，基于SUN公司开发的NFS文件存储协议实现，能让用户像访问本地硬盘一样访问远程服务器的文件，主要用于Linux环境的文件共享。NFS属于典型的C&#x2F;S架构，服务器以目录树的方式将本地的目录及文件共享出来，客户端挂载服务器共享的目录即可直接读、写、修改文件与文件夹，无需关心服务器管理底层文件系统的实现</p>
+<h1 id="1-NFS服务器配置"><a href="#1-NFS服务器配置" class="headerlink" title="1. NFS服务器配置"></a>1. NFS服务器配置</h1><pre><code class="hljs">yum install -y nfs-utils
 apt install -y nfs-kernel-server
 </code></pre>
 <h2 id="1-2-创建共享目录"><a href="#1-2-创建共享目录" class="headerlink" title="1.2 创建共享目录"></a>1.2 创建共享目录</h2><pre><code class="hljs">mkdir -p /data &amp;&amp; chmod 755 /data
@@ -311,24 +312,14 @@ systemctl enable nfs.service
 </code></pre>
 <h2 id="1-6-测试NFS服务连接"><a href="#1-6-测试NFS服务连接" class="headerlink" title="1.6 测试NFS服务连接"></a>1.6 测试NFS服务连接</h2><pre><code class="hljs">showmount -e localhost 
 </code></pre>
-<h1 id="2-部署NFS客户端"><a href="#2-部署NFS客户端" class="headerlink" title="2.部署NFS客户端"></a>2.部署NFS客户端</h1><h2 id="2-1-安装NFS客户端"><a href="#2-1-安装NFS客户端" class="headerlink" title="2.1 安装NFS客户端"></a>2.1 安装NFS客户端</h2><pre><code class="hljs">yum install -y nfs-utils
+<h1 id="2-NFS客户端配置"><a href="#2-NFS客户端配置" class="headerlink" title="2.NFS客户端配置"></a>2.NFS客户端配置</h1><h2 id="2-1-安装NFS客户端"><a href="#2-1-安装NFS客户端" class="headerlink" title="2.1 安装NFS客户端"></a>2.1 安装NFS客户端</h2><pre><code class="hljs">yum install -y nfs-utils
 apt install -y nfs-common
 </code></pre>
-<h2 id="2-2-创建NFS的挂载目录"><a href="#2-2-创建NFS的挂载目录" class="headerlink" title="2.2 创建NFS的挂载目录"></a>2.2 创建NFS的挂载目录</h2><pre><code class="hljs">mkdir -p /data
+<h2 id="2-2-创建挂载目录"><a href="#2-2-创建挂载目录" class="headerlink" title="2.2 创建挂载目录"></a>2.2 创建挂载目录</h2><pre><code class="hljs">mkdir -p /mnt
 </code></pre>
 <h2 id="2-3-挂载共享目录"><a href="#2-3-挂载共享目录" class="headerlink" title="2.3 挂载共享目录"></a>2.3 挂载共享目录</h2><pre><code class="hljs"># NFS默认用UDP协议，使用TCP协议挂载可以提高NFS的稳定性
-mount -t nfs -o proto=tcp -o nolock 172.16.100.100:/data /data 
+mount -t nfs -o proto=tcp -o nolock 172.16.100.100:/data /mnt
 </code></pre>
-<h1 id="3-NFS配置参数详解"><a href="#3-NFS配置参数详解" class="headerlink" title="3.NFS配置参数详解"></a>3.NFS配置参数详解</h1><ul>
-<li><p>rw&#x2F;ro，设置共享目录的权限，读写 (read-write) 或只读 (read-only)</p>
-</li>
-<li><p>sync&#x2F;async，设置数据同步方式，sync数据同步写入到内存与硬盘中，async则先暂存于内存而非直接写入硬盘</p>
-</li>
-<li><p>no_root_squash&#x2F;root_squash，设置客户端压缩所用账号，root_squash，root账号为root；nfsnobody，以保障NFS服务器的安全；no_root_squash，客户端使用 root 身份来操作服务器；all_squash，压缩所有NFS连接账户为匿名账户nobody(nfsnobody)</p>
-</li>
-<li><p>anonuid，anongid，anon，指anonymous (匿名者) ，关于 *_squash 提到的匿名用户的 UID 设定值，通常为 nobody(nfsnobody)<br>anonuid，指的是 UID；anongid则是群组gid，UID 必需要存在于&#x2F;etc&#x2F;passw</p>
-</li>
-</ul>
 
                 
               </div>
@@ -401,7 +392,7 @@ mount -t nfs -o proto=tcp -o nolock 172.16.100.100:/data /data
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2025年3月19日</div>
+          <div>2026年12月17日</div>
         </div>
       
       <div class="license-meta-item">
