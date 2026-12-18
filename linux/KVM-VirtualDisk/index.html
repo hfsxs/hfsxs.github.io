@@ -24,7 +24,7 @@
 <meta property="og:description" content="KVM虚拟机由两部分组成，即配置文件和磁盘文件，配置文件描述了虚拟机的详细参数，路径默认为&#x2F;etc&#x2F;libvirt&#x2F;qemu；磁盘文件即为虚拟机的镜像，支持多种格式，raw和qcow2这两种格式最为常见  raw，意为未被加工的，又被称为原始镜像或裸设备镜像，KVM默认格式，指定多大就创建多大，直接占用指定大小的空间，镜像文件由宿主机的文件系统来管理，可直接挂载，性能">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-03-16T14:45:52.000Z">
-<meta property="article:modified_time" content="2025-07-15T07:40:47.070Z">
+<meta property="article:modified_time" content="2026-12-18T02:26:42.562Z">
 <meta property="article:author" content="扬帆">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="云计算">
@@ -239,7 +239,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          2.4k 字
+          2.6k 字
         
       </span>
     
@@ -250,7 +250,7 @@
         
         
         
-          20 分钟
+          22 分钟
         
       </span>
     
@@ -297,7 +297,7 @@
 <ul>
 <li><p>raw，意为未被加工的，又被称为原始镜像或裸设备镜像，KVM默认格式，指定多大就创建多大，直接占用指定大小的空间，镜像文件由宿主机的文件系统来管理，可直接挂载，性能优于qcow2，且通用性好，可随意进行格式转换，所以常作为其他格式转换时的中间格式。缺点是不支持内部快照与加密，远程传输网络IO消耗较大，建议转换格式再传输</p>
 </li>
-<li><p>qcow2，主流虚拟机磁盘镜像格式，也是openstack默认格式，空间动态增长，文件及快照较小，性能接近raw，且支持zlib磁盘压缩及AES加密。缺点是性能略低于raw，且镜像文件一旦损坏则文件系统全部不可用</p>
+<li><p>qcow2，主流虚拟机磁盘镜像格式，也是Openstack默认格式，空间动态增长，文件及快照较小，性能接近raw，且支持zlib磁盘压缩及AES加密。缺点是性能略低于raw，且镜像文件一旦损坏则文件系统全部不可用</p>
 </li>
 </ul>
 <hr>
@@ -305,7 +305,7 @@
 </code></pre>
 <h3 id="1-1-2-验证新增磁盘信息"><a href="#1-1-2-验证新增磁盘信息" class="headerlink" title="1.1.2 验证新增磁盘信息"></a>1.1.2 验证新增磁盘信息</h3><pre><code class="hljs">qemu-img info /home/kvm/servers/node01-001.qcow2
 </code></pre>
-<h3 id="1-1-3-虚拟机node01添加新磁盘"><a href="#1-1-3-虚拟机node01添加新磁盘" class="headerlink" title="1.1.3 虚拟机node01添加新磁盘"></a>1.1.3 虚拟机node01添加新磁盘</h3><pre><code class="hljs"># 临时生效，--live，热添加；vdb，第二块硬盘；--cache，宿主机对虚拟机镜像的读写缓存；--subdriver，硬盘驱动类型
+<h3 id="1-1-3-虚拟机添加新磁盘"><a href="#1-1-3-虚拟机添加新磁盘" class="headerlink" title="1.1.3 虚拟机添加新磁盘"></a>1.1.3 虚拟机添加新磁盘</h3><pre><code class="hljs"># 临时生效，--live，热添加；vdb，第二块硬盘；--cache，宿主机对虚拟机镜像的读写缓存；--subdriver，硬盘驱动类型
 # virsh attach-disk node01 /home/kvm/servers/node01-001.qcow2 vdb --live --cache=none --subdriver=qcow2
 
 virsh attach-disk node01 /home/kvm/servers/node01-001.qcow2 vdb --live --cache=none --subdriver=qcow2 --config
@@ -318,7 +318,7 @@ virsh attach-disk node01 /home/kvm/servers/node01-001.qcow2 vdb --live --cache=n
 </code></pre>
 <h3 id="1-2-2-验证磁盘容量"><a href="#1-2-2-验证磁盘容量" class="headerlink" title="1.2.2 验证磁盘容量"></a>1.2.2 验证磁盘容量</h3><pre><code class="hljs">qemu-img info /home/kvm/servers/node01-001.qcow2
 </code></pre>
-<h3 id="1-2-3-虚拟机node01在线添加新磁盘"><a href="#1-2-3-虚拟机node01在线添加新磁盘" class="headerlink" title="1.2.3 虚拟机node01在线添加新磁盘"></a>1.2.3 虚拟机node01在线添加新磁盘</h3><pre><code class="hljs">virsh attach-disk node01 /home/kvm/servers/node01-001.qcow2 vdb --live --cache=none --subdriver=qcow2 --config
+<h3 id="1-2-3-虚拟机在线添加新磁盘"><a href="#1-2-3-虚拟机在线添加新磁盘" class="headerlink" title="1.2.3 虚拟机在线添加新磁盘"></a>1.2.3 虚拟机在线添加新磁盘</h3><pre><code class="hljs">virsh attach-disk node01 /home/kvm/servers/node01-001.qcow2 vdb --live --cache=none --subdriver=qcow2 --config
 </code></pre>
 <h3 id="1-2-4-登录虚拟机验证新增的硬盘"><a href="#1-2-4-登录虚拟机验证新增的硬盘" class="headerlink" title="1.2.4 登录虚拟机验证新增的硬盘"></a>1.2.4 登录虚拟机验证新增的硬盘</h3><pre><code class="hljs">lsblk
 </code></pre>
@@ -361,6 +361,12 @@ partprobe
 <h2 id="2-4-快照回滚"><a href="#2-4-快照回滚" class="headerlink" title="2.4 快照回滚"></a>2.4 快照回滚</h2><pre><code class="hljs">sudo virsh snapshot-revert centos7 centos7
 </code></pre>
 <h2 id="2-5-快照删除"><a href="#2-5-快照删除" class="headerlink" title="2.5 快照删除"></a>2.5 快照删除</h2><pre><code class="hljs">sudo virsh snapshot-delete centos7 centos7
+</code></pre>
+<h1 id="3-虚拟机磁盘压缩"><a href="#3-虚拟机磁盘压缩" class="headerlink" title="3.虚拟机磁盘压缩"></a>3.虚拟机磁盘压缩</h1><h2 id="3-1-虚拟机关机"><a href="#3-1-虚拟机关机" class="headerlink" title="3.1 虚拟机关机"></a>3.1 虚拟机关机</h2><h2 id="3-2-磁盘压缩"><a href="#3-2-磁盘压缩" class="headerlink" title="3.2 磁盘压缩"></a>3.2 磁盘压缩</h2><pre><code class="hljs">sudo qemu-img -p convert -c -O qcow2 centos7.qcow2 centos7.qcow2.bak
+</code></pre>
+<h2 id="3-3-‌稀疏清理"><a href="#3-3-‌稀疏清理" class="headerlink" title="3.3 ‌稀疏清理"></a>3.3 ‌稀疏清理</h2><pre><code class="hljs">sudo virt-sparsify --compress --convert qcow2 centos7.qcow2.bak centos7.qcow2.tmp
+</code></pre>
+<h2 id="3-4-磁盘打包"><a href="#3-4-磁盘打包" class="headerlink" title="3.4 磁盘打包"></a>3.4 磁盘打包</h2><pre><code class="hljs">sudo tar -Sczf centos7.qcow2.tar.gz centos7.qcow2.tmp
 </code></pre>
 <hr>
 <h1 id="参考文档"><a href="#参考文档" class="headerlink" title="参考文档"></a>参考文档</h1><ul>
@@ -439,7 +445,7 @@ partprobe
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2025年7月15日</div>
+          <div>2026年12月18日</div>
         </div>
       
       <div class="license-meta-item">
